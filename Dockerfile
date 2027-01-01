@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # ---------- 1. Frontend build ----------
-FROM node:22-alpine AS frontend-input
+FROM node:26-alpine AS frontend-input
 WORKDIR /src/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 # A release bump changes these fields even when the install inputs are identical.
@@ -16,7 +16,7 @@ writeFileSync("package.json", JSON.stringify(manifest));
 writeFileSync("package-lock.json", JSON.stringify(lock));
 JS
 
-FROM node:22-alpine AS frontend
+FROM node:26-alpine AS frontend
 WORKDIR /src/frontend
 COPY --from=frontend-input /src/frontend/package.json /src/frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
